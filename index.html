@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Salon Saga | 脱毛を通して、人生に選択肢を増やす</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B0B0C',   // 漆黒ではなく、暖かみと透明感のある極暗色
+                            card: '#16161A',   // 質感の高いカード用ブラック
+                            accent: '#E5C158', // 洗練されたシャンパンゴールド
+                            muted: '#8E8E93',  // Appleプロダクトのようなミディアムグレー
+                            light: '#F5F5F7'   // 清潔感のある極薄いグレー
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"SF Pro Display"', '"SF Pro Text"', '"Helvetica Neue"', '"Noto Sans JP"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons for high quality minimal icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts for premium Japanese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apple-inspired smooth scroll behavior and micro-interactions */
+        .glass-header {
+            background: rgba(11, 11, 12, 0.75);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+        
+        /* Subtle glow animation for luxury vibe */
+        .glow-sphere {
+            filter: blur(140px);
+            opacity: 0.45;
+            mix-blend-mode: plus-lighter;
+            pointer-events: none;
+        }
+
+        /* Smooth fade-in scroll effect */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium button glowing scale effect */
+        .btn-premium {
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #E5C158, #FFF);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+        
+        .btn-premium:hover::after {
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-brand-light font-sans overflow-x-hidden antialiased selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Background Soft Light Effects for premium "non-heavy" dark atmosphere -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-[#E5C158]/5 glow-sphere"></div>
+        <div class="absolute top-[40%] -right-40 w-[500px] h-[500px] rounded-full bg-white/3 glow-sphere"></div>
+        <div class="absolute -bottom-40 left-[20%] w-[700px] h-[700px] rounded-full bg-[#E5C158]/3 glow-sphere"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 w-full z-50 glass-header border-b border-white/[0.04] transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12 h-20 flex items-center justify-between">
+            <a href="#" class="text-sm font-bold tracking-[0.25em] text-white hover:opacity-80 transition-opacity">
+                LE SALON SAGA
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-10 text-[11px] tracking-[0.2em] text-brand-muted font-medium">
+                <a href="#concept" class="hover:text-white transition-colors duration-300">CONCEPT</a>
+                <a href="#features" class="hover:text-white transition-colors duration-300">FEATURES</a>
+                <a href="#menu" class="hover:text-white transition-colors duration-300">MENU & PRICE</a>
+                <a href="#owner" class="hover:text-white transition-colors duration-300">OWNER</a>
+                <a href="#faq" class="hover:text-white transition-colors duration-300">FAQ</a>
+            </nav>
+
+            <div class="flex items-center space-x-6">
+                <a href="#reserve" class="bg-white text-brand-dark text-xs font-semibold tracking-wider px-5 py-2.5 rounded-full hover:bg-brand-light/90 transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.97] shadow-lg shadow-white/5">
+                    無料相談のご予約
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:opacity-80 focus:outline-none" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-brand-dark/98 backdrop-blur-2xl flex flex-col justify-center items-center space-y-8 text-sm tracking-[0.2em] text-brand-light opacity-0 pointer-events-none transition-all duration-500">
+        <button id="mobile-close-btn" class="absolute top-7 right-7 text-white hover:opacity-80">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#concept" class="mobile-link hover:text-brand-accent transition-colors duration-300">CONCEPT</a>
+        <a href="#features" class="mobile-link hover:text-brand-accent transition-colors duration-300">FEATURES</a>
+        <a href="#menu" class="mobile-link hover:text-brand-accent transition-colors duration-300">MENU & PRICE</a>
+        <a href="#owner" class="mobile-link hover:text-brand-accent transition-colors duration-300">OWNER</a>
+        <a href="#faq" class="mobile-link hover:text-brand-accent transition-colors duration-300">FAQ</a>
+        <a href="#reserve" class="mobile-link bg-white text-brand-dark text-xs font-bold px-10 py-4 rounded-full tracking-widest shadow-xl shadow-white/5">RESERVE</a>
+    </div>
+
+    <!-- Hero Section (Cinema Style Frame) -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center z-10 w-full py-16">
+            
+            <!-- Hero Left Texts -->
+            <div class="lg:col-span-7 flex flex-col space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center justify-center lg:justify-start space-x-2.5 text-brand-accent tracking-[0.25em] text-[10px] font-bold uppercase">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                    <span>完全予約制プライベート脱毛サロン</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-[5.5rem] font-bold tracking-tight text-white leading-[1.1] sm:leading-[1.05]">
+                    脱毛を通して、<br class="hidden sm:inline">
+                    <span class="bg-gradient-to-r from-white via-zinc-100 to-zinc-500 bg-clip-text text-transparent">人生に選択肢を増やす。</span>
+                </h1>
+                
+                <p class="text-brand-muted text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    「毛をなくす」ことは、単なる美容ケアではありません。朝のゆとり、着たい服を選ぶ自由、コンプレックスから解放される揺るぎない自信。Le Salon Sagaは、あなたの日常の質を引き上げ、新たな可能性を切り開くパートナーです。
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-6">
+                    <a href="#reserve" class="btn-premium w-full sm:w-auto bg-white text-brand-dark px-10 py-5 rounded-full font-semibold text-xs tracking-widest hover:bg-brand-light transition-all text-center shadow-lg shadow-white/5">
+                        無料カウンセリングを予約する
+                    </a>
+                    <a href="#concept" class="w-full sm:w-auto border border-white/10 text-white px-10 py-5 rounded-full font-semibold text-xs tracking-widest hover:bg-white/5 hover:border-white/20 transition-all text-center flex items-center justify-center space-x-2.5">
+                        <span>サロンの哲学を知る</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4 text-brand-muted"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Right Visual -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <div class="relative w-full max-w-[390px] aspect-[4/5] rounded-[32px] overflow-hidden border border-white/10 shadow-2xl bg-zinc-900/60 group">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent z-10"></div>
+                    <!-- Aesthetic high quality Asian model image symbolizing premium beauty and healthy radiant skin -->
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/400x500/16161a/ffffff?text=Le+Salon+Saga'" alt="Elegant premium Asian model aesthetic skin care" class="w-full h-full object-cover grayscale opacity-60 group-hover:scale-105 transition-transform duration-1000">
+                    
+                    <div class="absolute bottom-10 left-10 right-10 z-20 space-y-2">
+                        <p class="text-[10px] text-brand-accent tracking-[0.25em] font-bold uppercase">FOR ALL GENDERS</p>
+                        <p class="text-base font-medium text-white tracking-wide leading-relaxed">年齢、性別を問わない、美しさの新しいスタンダードを。</p>
+                    </div>
+                </div>
+                <!-- Frame decorative border glow -->
+                <div class="absolute -inset-4 bg-brand-accent/3 rounded-[48px] blur-3xl -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concept Philosophy Section -->
+    <section id="concept" class="py-28 sm:py-36 border-t border-white/[0.04] bg-black/30 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 sm:px-12 z-10 relative">
+            
+            <div class="text-center space-y-4 mb-20 fade-in-section">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.25em] uppercase">PHILOSOPHY</span>
+                <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight">なぜ、脱毛で「人生の選択肢」が増えるのか</h2>
+                <div class="w-8 h-[1px] bg-brand-accent mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Point 1 -->
+                <div class="bg-brand-card/40 border border-white/[0.04] p-10 rounded-[24px] hover:border-white/10 transition-all duration-500 hover:translate-y-[-6px] fade-in-section flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-full bg-white/[0.04] flex items-center justify-center mb-8">
+                            <i data-lucide="clock-4" class="text-brand-accent w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-white mb-4">朝の「10分間」という新しい自由</h3>
+                        <p class="text-brand-muted text-xs leading-relaxed font-light">
+                            毎日の自己処理や髭剃りにかける時間を、もっとあなたの大切なインスピレーションのために。ゆっくりとコーヒーを味わう時間や、睡眠時間を延ばす贅沢。日常に確かな時間枠を生み出します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="bg-brand-card/40 border border-white/[0.04] p-10 rounded-[24px] hover:border-white/10 transition-all duration-500 hover:translate-y-[-6px] fade-in-section flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-full bg-white/[0.04] flex items-center justify-center mb-8">
+                            <i data-lucide="palette" class="text-brand-accent w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-white mb-4">着たい装いを、着たい時に選ぶ自信</h3>
+                        <p class="text-brand-muted text-xs leading-relaxed font-light">
+                            「視線が気になるかもしれない」という無意識のブレーキ。それを排除することで、袖を通したかったファッションを堂々と身にまとう自信と、心地よい自己表現力を獲得できます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="bg-brand-card/40 border border-white/[0.04] p-10 rounded-[24px] hover:border-white/10 transition-all duration-500 hover:translate-y-[-6px] fade-in-section flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-full bg-white/[0.04] flex items-center justify-center mb-8">
+                            <i data-lucide="shield-check" class="text-brand-accent w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-white mb-4">肌を整えることで手に入る、絶対の自信</h3>
+                        <p class="text-brand-muted text-xs leading-relaxed font-light">
+                            コンプレックスが解消されること。それは肌だけでなく、マインドをよりクリアで前向きに変化させるきっかけになります。人と接する自信、ビジネスでの堂々とした佇まいをその手に。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Highlight Section -->
+    <section id="features" class="py-28 sm:py-36 border-t border-white/[0.04] relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12">
+            
+            <div class="text-center space-y-4 mb-24 fade-in-section">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.25em] uppercase">WHY US</span>
+                <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight">Le Salon Saga が選ばれる3つの価値</h2>
+                <p class="text-brand-muted text-xs max-w-md mx-auto font-light mt-4">個人経営のプライベートサロンだから実現できる、お一人おひとりに寄り添った最高品質の価値提供。</p>
+            </div>
+
+            <!-- Feature 1: Private Space -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center mb-28 fade-in-section">
+                <div class="lg:col-span-6 order-2 lg:order-1">
+                    <span class="text-brand-accent text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block">01 / PRIVATE SANCTUARY</span>
+                    <h3 class="text-2xl sm:text-3xl font-semibold text-white mb-6">誰とも遭遇しない、極上の隠れ家空間</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6 font-light">
+                        当サロンは「完全予約制」かつ「完全個室」を採用したプライベート空間です。慌ただしい大型サロンのような雰囲気や、他のお客様と顔を合わせる気まずさは一切ありません。
+                        シックで上質なモノトーンの内装デザインの中で、まるでプライベートな書斎や心地よいホテルの客室に滞在しているかのような深い安らぎを提供します。
+                    </p>
+                    <ul class="space-y-3.5 text-xs text-zinc-300 font-light">
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="check" class="text-brand-accent w-4 h-4 flex-shrink-0"></i>
+                            <span>他のお客様との徹底した予約バッティング回避</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="check" class="text-brand-accent w-4 h-4 flex-shrink-0"></i>
+                            <span>Apple Storeを思わせるミニマルで洗練された空気感</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-6 order-1 lg:order-2">
+                    <div class="rounded-[32px] overflow-hidden border border-white/10 aspect-[1.6/1] bg-zinc-950 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/800x500/16161a/ffffff?text=Luxury+Private+Room'" alt="Beautiful luxurious space" class="w-full h-full object-cover grayscale brightness-75 hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2: Genderless Approach -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center mb-28 fade-in-section">
+                <div class="lg:col-span-6">
+                    <div class="rounded-[32px] overflow-hidden border border-white/10 aspect-[1.6/1] bg-zinc-950 shadow-2xl">
+                        <!-- Premium clean-skin portrait representing genderless and natural Japanese skincare tone -->
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/800x500/16161a/ffffff?text=Minimal+Beauty+Care'" alt="Genderless premium beauty care" class="w-full h-full object-cover grayscale brightness-[0.8] hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+                <div class="lg:col-span-6">
+                    <span class="text-brand-accent text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block">02 / EMBRACING ALL GENDERS</span>
+                    <h3 class="text-2xl sm:text-3xl font-semibold text-white mb-6">すべての肌質、すべてのジェンダーに対応</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6 font-light">
+                        「男性専門」「女性専用」という区別に窮屈さを感じる方のために、完全にニュートラルな体験設計を構築。
+                        男性特有の強固な太い髭から、女性の非常に繊細なうぶ毛まで、肌状態やメラニン量を見極めながらマニュアルの出力を緻密にパーソナライズ。どなたでもストレスなくお越しいただける空間です。
+                    </p>
+                    <ul class="space-y-3.5 text-xs text-zinc-300 font-light">
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="check" class="text-brand-accent w-4 h-4 flex-shrink-0"></i>
+                            <span>太い男性髭から細い産毛まで、波長の最適アプローチ</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="check" class="text-brand-accent w-4 h-4 flex-shrink-0"></i>
+                            <span>デリケート肌・痛みへのきめ細かな出力カウンセリング</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 3: Smart Technology -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center fade-in-section">
+                <div class="lg:col-span-6 order-2 lg:order-1">
+                    <span class="text-brand-accent text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block">03 / ADVANCED PAINLESS METHOD</span>
+                    <h3 class="text-2xl sm:text-3xl font-semibold text-white mb-6">「痛みを抑え、素早く、確かに届く」テクノロジー</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6 font-light">
+                        「脱毛は熱くて痛いもの」という常識を取り払うため、照射ヘッド先端を瞬時に氷点下まで冷却する最新式のハイブリッド脱毛技術をセレクト。
+                        バルジ領域（発毛を促す器官）に優しくアプローチするため、デリケートゾーン（VIO）などの熱感が生じやすい場所でも、不快感のない快適な施術を実現します。
+                    </p>
+                    <ul class="space-y-3.5 text-xs text-zinc-300 font-light">
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="check" class="text-brand-accent w-4 h-4 flex-shrink-0"></i>
+                            <span>超強力な瞬時冷却により、肌表面への負担を極限削減</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="check" class="text-brand-accent w-4 h-4 flex-shrink-0"></i>
+                            <span>お肌を保護しながらスピーディーな短期間の卒業プラン</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-6 order-1 lg:order-2">
+                    <div class="rounded-[32px] overflow-hidden border border-white/10 aspect-[1.6/1] bg-zinc-950 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/800x500/16161a/ffffff?text=Minimal+Science'" alt="Minimal clean modern device reflection" class="w-full h-full object-cover grayscale brightness-90 hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing and Menu Section (Apple Grid Style) -->
+    <section id="menu" class="py-28 sm:py-36 border-t border-white/[0.04] bg-zinc-900/10 relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12">
+            
+            <div class="text-center space-y-4 mb-20 fade-in-section">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.25em] uppercase">MENU & PRICING</span>
+                <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight">明快、かつスマートなプラン設計</h2>
+                <p class="text-brand-muted text-xs max-w-md mx-auto font-light mt-4">すべての工程において無理な勧誘や隠れたオプションはありません。お客様の目指すライフスタイルに合わせお選びください。</p>
+            </div>
+
+            <!-- Interative Toggle Buttons -->
+            <div class="flex justify-center mb-16 fade-in-section">
+                <div class="bg-brand-card/90 p-1.5 rounded-full border border-white/5 flex shadow-2xl">
+                    <button id="btn-mens" class="px-8 py-3 rounded-full text-xs tracking-widest font-semibold transition-all duration-300 bg-white text-brand-dark">
+                        MEN'S
+                    </button>
+                    <button id="btn-womens" class="px-8 py-3 rounded-full text-xs tracking-widest font-semibold transition-all duration-300 text-brand-muted hover:text-white">
+                        WOMEN'S
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Pricing Grid Container -->
+            <div id="price-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+                
+                <!-- Card 1: Selective Area -->
+                <div class="bg-brand-card/50 border border-white/[0.05] rounded-[28px] p-10 flex flex-col justify-between hover:border-white/10 transition-all duration-500 relative overflow-hidden fade-in-section group shadow-xl">
+                    <div class="space-y-8">
+                        <div>
+                            <span class="text-[10px] text-brand-accent tracking-[0.2em] font-bold uppercase mb-2 block">SELECTED PARTS</span>
+                            <h3 class="text-xl font-bold text-white tracking-tight" id="card-1-title">メンズ選べるパーツ脱毛</h3>
+                            <p class="text-brand-muted text-[11px] font-light mt-2" id="card-1-desc">「髭を整えたい」「手元だけを綺麗に」などピンポイントに整えたい方に最適なプラン。</p>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-[11px] text-brand-muted mr-1.5 font-light">1回目安</span>
+                            <span class="text-4xl font-bold tracking-tight text-white" id="card-1-price">¥5,500</span>
+                            <span class="text-[11px] text-brand-muted ml-1.5 font-light">〜 (税込)</span>
+                        </div>
+                        <ul class="space-y-4 text-xs text-zinc-300 font-light border-t border-white/[0.05] pt-8">
+                            <li class="flex items-start space-x-2.5">
+                                <i data-lucide="check-circle" class="text-brand-accent w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                                <span id="card-1-detail">髭、顔パーツ、またはS/M/L特定エリアから選択可能</span>
+                            </li>
+                            <li class="flex items-start space-x-2.5">
+                                <i data-lucide="check-circle" class="text-brand-accent w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                                <span>自分のペースで通える、都度払いシステム対応</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-10">
+                        <a href="#reserve" class="block w-full text-center bg-white/5 border border-white/10 text-white rounded-full py-4 text-xs font-semibold tracking-wider hover:bg-white/10 transition-colors duration-300">このプランを相談する</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Signature Plan (Featured Gold Border) -->
+                <div class="bg-brand-card border border-brand-accent/30 rounded-[28px] p-10 flex flex-col justify-between hover:border-brand-accent/60 transition-all duration-500 relative overflow-hidden fade-in-section group shadow-2xl shadow-brand-accent/[0.02]">
+                    <div class="absolute top-0 right-0 bg-brand-accent text-brand-dark text-[9px] font-bold tracking-[0.2em] px-5 py-2 rounded-bl-[16px] uppercase">
+                        MOST POPULAR
+                    </div>
+                    <div class="space-y-8">
+                        <div>
+                            <span class="text-[10px] text-brand-accent tracking-[0.2em] font-bold uppercase mb-2 block">SIGNATURE SKIN PLAN</span>
+                            <h3 class="text-xl font-bold text-white tracking-tight" id="card-2-title">メンズ全身ライトコース</h3>
+                            <p class="text-brand-muted text-[11px] font-light mt-2" id="card-2-desc">見える箇所を中心として、清潔感を一気に格上げする人気No.1プラン。</p>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-[11px] text-brand-muted mr-1.5 font-light">1回目安</span>
+                            <span class="text-4xl font-bold tracking-tight text-white" id="card-2-price">¥16,500</span>
+                            <span class="text-[11px] text-brand-muted ml-1.5 font-light"> (税込)</span>
+                        </div>
+                        <ul class="space-y-4 text-xs text-zinc-300 font-light border-t border-white/[0.08] pt-8">
+                            <li class="flex items-start space-x-2.5">
+                                <i data-lucide="check-circle" class="text-brand-accent w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                                <span id="card-2-detail">顔、首、両腕、両脚などの露出エリアをフルケア</span>
+                            </li>
+                            <li class="flex items-start space-x-2.5">
+                                <i data-lucide="check-circle" class="text-brand-accent w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                                <span>丁寧な肌診断＆シェービング補助サポート付き</span>
+                            </li>
+                            <li class="flex items-start space-x-2.5">
+                                <i data-lucide="check-circle" class="text-brand-accent w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                                <span>完全にツルツルにせず、減毛して残す毛量調整も可能</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-10">
+                        <a href="#reserve" class="block w-full text-center bg-white text-brand-dark rounded-full py-4 text-xs font-semibold tracking-wider hover:bg-brand-light transition-colors duration-300 shadow-md">このプランを相談する</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Ultimate Full Plan -->
+                <div class="bg-brand-card/50 border border-white/[0.05] rounded-[28px] p-10 flex flex-col justify-between hover:border-white/10 transition-all duration-500 relative overflow-hidden fade-in-section group shadow-xl">
+                    <div class="space-y-8">
+                        <div>
+                            <span class="text-[10px] text-brand-accent tracking-[0.2em] font-bold uppercase mb-2 block">ULTIMATE COMPLETE</span>
+                            <h3 class="text-xl font-bold text-white tracking-tight" id="card-3-title">メンズパーフェクト全身</h3>
+                            <p class="text-brand-muted text-[11px] font-light mt-2" id="card-3-desc">顔、体、さらにデリケートゾーン（VIO）まで全身を磨き上げるフルパッケージ。</p>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-[11px] text-brand-muted mr-1.5 font-light">1回目安</span>
+                            <span class="text-4xl font-bold tracking-tight text-white" id="card-3-price">¥24,800</span>
+                            <span class="text-[11px] text-brand-muted ml-1.5 font-light"> (税込)</span>
+                        </div>
+                        <ul class="space-y-4 text-xs text-zinc-300 font-light border-t border-white/[0.05] pt-8">
+                            <li class="flex items-start space-x-2.5">
+                                <i data-lucide="check-circle" class="text-brand-accent w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                                <span id="card-3-detail">顔・VIO含む全身フル照射（当て漏れなし）</span>
+                            </li>
+                            <li class="flex items-start space-x-2.5">
+                                <i data-lucide="check-circle" class="text-brand-accent w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                                <span>照射後の潤い、オーガニック沈静保湿パックが付属</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-10">
+                        <a href="#reserve" class="block w-full text-center bg-white/5 border border-white/10 text-white rounded-full py-4 text-xs font-semibold tracking-wider hover:bg-white/10 transition-colors duration-300">このプランを相談する</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Footnotes -->
+            <div class="text-center mt-14 text-[11px] text-brand-muted leading-relaxed font-light max-w-2xl mx-auto space-y-1 fade-in-section">
+                <p>※上記は1回ごとの標準価格です。その他、大変お得な段階的パッケージプランも豊富にご用意しております。</p>
+                <p>※初めての方には、「無料カウンセリング＆パッチテスト体験」からご案内しております。無理な勧誘は誓っておこないません。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Owner Story Section -->
+    <section id="owner" class="py-28 sm:py-36 border-t border-white/[0.04] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 sm:px-12 z-10 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Owner Image -->
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left fade-in-section">
+                    <div class="relative w-full max-w-[310px] aspect-[3/4] rounded-[32px] overflow-hidden border border-white/10 bg-zinc-950 mb-6">
+                        <!-- Premium clean-cut Asian male portrait for Japanese Owner representation -->
+                        <img src="https://images.unsplash.com/photo-1542327897-d73f4005b533?auto=format&fit=crop&q=80&w=600" onerror="this.src='https://placehold.co/300x400/16161a/ffffff?text=Owner+Matoba'" alt="的場 典弥 (オーナー)" class="w-full h-full object-cover grayscale brightness-95">
+                    </div>
+                    <span class="text-brand-accent text-[10px] tracking-[0.2em] uppercase font-bold mb-1">OWNER / PROFESSIONAL</span>
+                    <h3 class="text-2xl font-bold text-white tracking-wide">的場 典弥</h3>
+                    <p class="text-[10px] text-brand-muted tracking-widest mt-1">Matoba Tenya</p>
+                </div>
+
+                <!-- Story Text -->
+                <div class="lg:col-span-7 flex flex-col space-y-8 fade-in-section">
+                    <span class="text-brand-accent text-xs font-bold tracking-[0.25em] uppercase block lg:hidden">BRAND STORY</span>
+                    <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-snug">
+                        「面倒」から解放されたその先にある、<br class="hidden sm:inline">
+                        あなたの新しい可能性を見つけにいきませんか。
+                    </h2>
+                    <div class="w-10 h-[1px] bg-brand-accent"></div>
+                    
+                    <div class="space-y-5 text-brand-muted text-xs sm:text-sm leading-relaxed font-light">
+                        <p>
+                            はじめまして。Le Salon Sagaオーナーの的場典弥です。
+                        </p>
+                        <p>
+                            日々、私たちは様々なスケジュールやスキンケア、身だしなみに多くのリソースを投じています。
+                            私が本気で皆さまへ提供したいと感じているのは、単に「毛を取り去る」という身体的な施術ではなく、それに付随して手に入る**「自信」と「価値ある時間」**という大切な資産です。
+                        </p>
+                        <p>
+                            毎朝の髭剃りの時間、肌状態への不安。それらが一瞬で無くなれば、日常のクオリティは驚くほど変化します。
+                            思い切って袖をまくり、表情明るく人と話し、新しいスタイルへ臆することなく挑戦する。そんな素晴らしい「選択肢」が、脱毛の先には待っています。
+                        </p>
+                        <p>
+                            Le Salon Sagaは、私的空間を完全独占できるプライベート体制に徹底してこだわりました。
+                            大手のようなベルトコンベア式の施術ではなく、一対一でお悩みを受け止め、最も丁寧なアプローチを提供します。
+                            小さな第一歩から、あなたの未来を変えるお手伝いをさせてください。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-28 sm:py-36 border-t border-white/[0.04] bg-black/20">
+        <div class="max-w-4xl mx-auto px-6 sm:px-12">
+            
+            <div class="text-center space-y-4 mb-20 fade-in-section">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.25em] uppercase">COMMON QUESTIONS</span>
+                <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight">よくあるご質問</h2>
+                <div class="w-8 h-[1px] bg-brand-accent mx-auto mt-6"></div>
+            </div>
+
+            <div class="space-y-4 max-w-3xl mx-auto fade-in-section">
+                
+                <!-- Q1 -->
+                <div class="border border-white/5 rounded-[20px] bg-brand-card/40 overflow-hidden transition-all duration-300 hover:border-white/10">
+                    <button class="faq-toggle w-full px-7 py-6 text-left flex justify-between items-center text-white font-medium text-xs sm:text-sm tracking-wide">
+                        <span>本当に痛みは少ないですか？髭やデリケートゾーンでも耐えられますか？</span>
+                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-brand-accent transition-transform duration-300 flex-shrink-0 ml-4"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="px-7 pb-6 text-brand-muted text-xs leading-relaxed font-light border-t border-white/[0.03] pt-4">
+                            当サロンが採用している最新機器は、お肌に触れる金属ヘッドを急速冷凍する冷却システムを備えています。そのため照射時の熱感による痛みを劇的に和らげます。特に太い男性髭やVIO部位でも、従来の脱毛機と比べて「圧倒的に不快感が少ない」とお喜びの声をいただいております。ご不安な場合は、まず最初のカウンセリング時に完全無料でパッチテストを実施可能です。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-white/5 rounded-[20px] bg-brand-card/40 overflow-hidden transition-all duration-300 hover:border-white/10">
+                    <button class="faq-toggle w-full px-7 py-6 text-left flex justify-between items-center text-white font-medium text-xs sm:text-sm tracking-wide">
+                        <span>どのくらいの期間、何回ほど通えばツルツルになりますか？</span>
+                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-brand-accent transition-transform duration-300 flex-shrink-0 ml-4"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="px-7 pb-6 text-brand-muted text-xs leading-relaxed font-light border-t border-white/[0.03] pt-4">
+                            毛質や元々の毛量によりますが、一般的には「自己処理が楽になってきた」と感じていただくまでに約3〜5回、ツルツルに仕上げきるためには10〜12回程度がひとつの目安となります。最新のハイブリッド脱毛器は、毛周期に過剰に左右されず、2〜3週間に1回の短い間隔で照射をおこなえるため、最短期間でのゴールを狙えます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-white/5 rounded-[20px] bg-brand-card/40 overflow-hidden transition-all duration-300 hover:border-white/10">
+                    <button class="faq-toggle w-full px-7 py-6 text-left flex justify-between items-center text-white font-medium text-xs sm:text-sm tracking-wide">
+                        <span>どのような年齢層や男女比率でしょうか？</span>
+                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-brand-accent transition-transform duration-300 flex-shrink-0 ml-4"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="px-7 pb-6 text-brand-muted text-xs leading-relaxed font-light border-t border-white/[0.03] pt-4">
+                            完全個室のプライベート空間であるため、年齢層は非常に多岐にわたります（10代の学生さま、20代〜40代のビジネス層、さらには白髪に備える50代以上のエグゼクティブ層の方々まで）。男女比もおよそ半々です。「人目が一切気にならない」という個人サロンの最大の強みを活かしていただいております。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="border border-white/5 rounded-[20px] bg-brand-card/40 overflow-hidden transition-all duration-300 hover:border-white/10">
+                    <button class="faq-toggle w-full px-7 py-6 text-left flex justify-between items-center text-white font-medium text-xs sm:text-sm tracking-wide">
+                        <span>予約は取りやすいですか？</span>
+                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-brand-accent transition-transform duration-300 flex-shrink-0 ml-4"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="px-7 pb-6 text-brand-muted text-xs leading-relaxed font-light border-t border-white/[0.03] pt-4">
+                            はい、ご安心ください。当サロンは過剰な数の新規顧客数を意図的に制限し、顧客満足と予約の取りやすさを最優先しております。「何ヶ月先も予約が埋まっていて一切進めない」といった大手サロンにありがちな不満は発生いたしません。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Form Section -->
+    <section id="reserve" class="py-28 sm:py-36 border-t border-white/[0.04] bg-gradient-to-b from-brand-dark to-[#050506]">
+        <div class="max-w-4xl mx-auto px-6 sm:px-12">
+            
+            <div class="text-center space-y-4 mb-20 fade-in-section">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.25em] uppercase">RESERVATION</span>
+                <h2 class="text-2xl sm:text-4xl font-semibold text-white tracking-tight">無料相談のご予約・お問合せ</h2>
+                <p class="text-brand-muted text-xs max-w-md mx-auto font-light mt-4">まずは毛穴・毛量のご相談だけでも歓迎です。完全非対面の個別スケジューリングにて調整をさせていただきます。</p>
+            </div>
+
+            <!-- Booking Card Form -->
+            <div class="bg-brand-card border border-white/5 p-8 sm:p-14 rounded-[32px] shadow-2xl max-w-2xl mx-auto fade-in-section">
+                
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-semibold text-zinc-300 uppercase tracking-[0.15em] mb-2.5" for="name">お名前</label>
+                            <input class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition-all" type="text" id="name" placeholder="的場 太郎" required>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-zinc-300 uppercase tracking-[0.15em] mb-2.5" for="gender">カテゴリ</label>
+                            <select class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3.5 text-xs text-zinc-300 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition-all appearance-none" id="gender">
+                                <option value="mens">メンズ脱毛 相談</option>
+                                <option value="womens">レディース脱毛 相談</option>
+                                <option value="other">その他（一般的な問い合わせなど）</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-semibold text-zinc-300 uppercase tracking-[0.15em] mb-2.5" for="email">メールアドレス</label>
+                        <input class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition-all" type="email" id="email" placeholder="example@salon-saga.com" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-semibold text-zinc-300 uppercase tracking-[0.15em] mb-2.5" for="message">お悩み・ご相談内容（任意）</label>
+                        <textarea class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-4 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition-all h-36 resize-none" id="message" placeholder="気になる毛量や、痛みの不安、パッチテスト希望など、お気軽に入力してください。"></textarea>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-white text-brand-dark font-bold text-xs py-4 rounded-xl tracking-widest hover:bg-brand-light transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg shadow-white/5 transform hover:translate-y-[-1px]">
+                            <span>無料相談を申し込む</span>
+                            <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Success State Template -->
+                <div id="success-msg" class="hidden text-center space-y-5 py-10">
+                    <div class="w-16 h-16 rounded-full bg-brand-accent/10 flex items-center justify-center mx-auto text-brand-accent">
+                        <i data-lucide="check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white tracking-wide">送信が完了いたしました</h3>
+                    <p class="text-brand-muted text-xs max-w-sm mx-auto leading-relaxed font-light">
+                        ご記入いただいた内容は無事オーナー的場へ届きました。原則24時間以内にメールアドレス宛へ詳細の空き候補スケジュール等をご案内差し上げます。
+                    </p>
+                    <button id="reset-form-btn" class="text-xs text-brand-accent underline pt-6 hover:text-white transition-colors duration-300">再度送信する</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/[0.04] bg-black py-16 text-center text-brand-muted text-[11px] font-light">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center space-y-8">
+            <h2 class="text-xs tracking-[0.25em] text-white font-bold">LE SALON SAGA</h2>
+            
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-zinc-500">
+                <p>完全予約制プライベート脱毛サロン</p>
+                <p>オーナー：的場 典弥</p>
+                <p>受付時間: 10:00 - 21:00 (不定休)</p>
+            </div>
+            
+            <div class="text-zinc-600 space-y-1">
+                <p>&copy; 2026 Le Salon Saga. All Rights Reserved.</p>
+                <p class="opacity-50">Designed in high alignment with premium minimalism aesthetics.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Javascript Scripts -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Drawer Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileCloseBtn = document.getElementById('mobile-close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            if (mobileMenu.classList.contains('opacity-0')) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100');
+            } else {
+                mobileMenu.classList.remove('opacity-100');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileCloseBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Dynamic Gender Menu Pricing Switcher
+        const btnMens = document.getElementById('btn-mens');
+        const btnWomens = document.getElementById('btn-womens');
+        
+        const card1Title = document.getElementById('card-1-title');
+        const card1Desc = document.getElementById('card-1-desc');
+        const card1Price = document.getElementById('card-1-price');
+        const card1Detail = document.getElementById('card-1-detail');
+
+        const card2Title = document.getElementById('card-2-title');
+        const card2Desc = document.getElementById('card-2-desc');
+        const card2Price = document.getElementById('card-2-price');
+        const card2Detail = document.getElementById('card-2-detail');
+
+        const card3Title = document.getElementById('card-3-title');
+        const card3Desc = document.getElementById('card-3-desc');
+        const card3Price = document.getElementById('card-3-price');
+        const card3Detail = document.getElementById('card-3-detail');
+
+        const menuData = {
+            mens: {
+                card1: {
+                    title: 'メンズ選べるパーツ脱毛',
+                    desc: '「髭を整えたい」「手元だけを綺麗に」などピンポイントに整えたい方に最適なプラン。',
+                    price: '¥5,500',
+                    detail: '髭、顔パーツ、またはS/M/L特定エリアから選択可能'
+                },
+                card2: {
+                    title: 'メンズ全身ライトコース',
+                    desc: '見える箇所を中心として、清潔感を一気に格上げする人気No.1プラン。',
+                    price: '¥16,500',
+                    detail: '顔、首、両腕、両脚などの露出エリアをフルケア'
+                },
+                card3: {
+                    title: 'メンズパーフェクト全身',
+                    desc: '顔、体、さらにデリケートゾーン（VIO）まで全身を磨き上げるフルパッケージ。',
+                    price: '¥24,800',
+                    detail: '顔・VIO含む全身フル照射（当て漏れなし）'
+                }
+            },
+            womens: {
+                card1: {
+                    title: 'レディースパーツ美肌ケア',
+                    desc: 'メイクの密着度や顔の透明感を引き上げる、パーツごとのピンポイント照射。',
+                    price: '¥4,400',
+                    detail: '顔全体、または背中などのデリケート産毛部分からセレクト'
+                },
+                card2: {
+                    title: 'レディース全身ライトコース',
+                    desc: '手足や背面など、日常生活で露出機会の多いパーツに絞って時短で美しく。',
+                    price: '¥13,200',
+                    detail: '両手両足・脇下など、日常のセルフ処理の手間を一掃する設計'
+                },
+                card3: {
+                    title: 'レディースシルキー全身',
+                    desc: '顔からVIOまで全身くまなく、シルクのようになめらかな肌触りを目指す最高峰プラン。',
+                    price: '¥21,000',
+                    detail: '顔・デリケートゾーンまで完全に包み込む贅沢フル照射プラン'
+                }
+            }
+        };
+
+        function switchMenu(gender) {
+            const activeClass = "px-8 py-3 rounded-full text-xs tracking-widest font-semibold transition-all duration-300 bg-white text-brand-dark shadow-md";
+            const inactiveClass = "px-8 py-3 rounded-full text-xs tracking-widest font-semibold transition-all duration-300 text-brand-muted hover:text-white";
+
+            if (gender === 'mens') {
+                btnMens.className = activeClass;
+                btnWomens.className = inactiveClass;
+                
+                card1Title.textContent = menuData.mens.card1.title;
+                card1Desc.textContent = menuData.mens.card1.desc;
+                card1Price.textContent = menuData.mens.card1.price;
+                card1Detail.textContent = menuData.mens.card1.detail;
+
+                card2Title.textContent = menuData.mens.card2.title;
+                card2Desc.textContent = menuData.mens.card2.desc;
+                card2Price.textContent = menuData.mens.card2.price;
+                card2Detail.textContent = menuData.mens.card2.detail;
+
+                card3Title.textContent = menuData.mens.card3.title;
+                card3Desc.textContent = menuData.mens.card3.desc;
+                card3Price.textContent = menuData.mens.card3.price;
+                card3Detail.textContent = menuData.mens.card3.detail;
+            } else {
+                btnWomens.className = activeClass;
+                btnMens.className = inactiveClass;
+
+                card1Title.textContent = menuData.womens.card1.title;
+                card1Desc.textContent = menuData.womens.card1.desc;
+                card1Price.textContent = menuData.womens.card1.price;
+                card1Detail.textContent = menuData.womens.card1.detail;
+
+                card2Title.textContent = menuData.womens.card2.title;
+                card2Desc.textContent = menuData.womens.card2.desc;
+                card2Price.textContent = menuData.womens.card2.price;
+                card2Detail.textContent = menuData.womens.card2.detail;
+
+                card3Title.textContent = menuData.womens.card3.title;
+                card3Desc.textContent = menuData.womens.card3.desc;
+                card3Price.textContent = menuData.womens.card3.price;
+                card3Detail.textContent = menuData.womens.card3.detail;
+            }
+        }
+
+        btnMens.addEventListener('click', () => switchMenu('mens'));
+        btnWomens.addEventListener('click', () => switchMenu('womens'));
+
+        // FAQ Accordion Trigger
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('.faq-icon');
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    document.querySelectorAll('.faq-content').forEach(other => {
+                        other.style.maxHeight = null;
+                        other.previousElementSibling.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                    });
+                    
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+        });
+
+        // Form Submission Interaction Simulation
+        const form = document.getElementById('booking-form');
+        const successMsg = document.getElementById('success-msg');
+        const resetBtn = document.getElementById('reset-form-btn');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+        });
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            successMsg.classList.add('hidden');
+            form.classList.remove('hidden');
+        });
+
+        // Intersection Observer for scroll animation (Fade-in sections)
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Trigger animation once
+                }
+            });
+        }, observerOptions);
+
+        const fadeSections = document.querySelectorAll('.fade-in-section');
+        fadeSections.forEach(section => observer.observe(section));
+
+        // Initial check on load just in case
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const heroSection = document.querySelector('.fade-in-section');
+                if (heroSection) heroSection.classList.add('is-visible');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
